@@ -1,0 +1,808 @@
+/* Contenedor principal */
+.provincias-distritos-container {
+    margin: 20px 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Forzar que se muestre como tabla */
+.provincias-distritos-container table,
+.provincias-distritos-container table * {
+    box-sizing: border-box !important;
+}
+
+.provincias-distritos-container table {
+    display: table !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+.provincias-distritos-container thead {
+    display: table-header-group !important;
+}
+
+.provincias-distritos-container tbody {
+    display: table-row-group !important;
+}
+
+.provincias-distritos-container tr {
+    display: table-row !important;
+}
+
+.provincias-distritos-container th,
+.provincias-distritos-container td {
+    display: table-cell !important;
+}
+
+/* Lista de provincias */
+.provincias-distritos-container .provincias-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 20px !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+    display: table !important;
+    table-layout: auto !important;
+}
+
+.provincias-distritos-container .provincias-table th {
+    background: #f8f9fa !important;
+    color: #333333 !important;
+    padding: 12px 15px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    font-size: 14px !important;
+    display: table-cell !important;
+}
+
+.provincias-distritos-container .provincias-table td {
+    padding: 12px 15px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    vertical-align: middle !important;
+    display: table-cell !important;
+}
+
+.provincias-distritos-container .provincias-table tr {
+    display: table-row !important;
+}
+
+.provincias-distritos-container .provincias-table tr:nth-child(even) {
+    background: #fafafa !important;
+}
+
+.provincias-distritos-container .provincias-table tr:hover {
+    background: #f5f5f5 !important;
+}
+
+.provincias-distritos-container .provincias-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Celda de provincia */
+.provincias-distritos-container .provincia-name {
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    color: #333333 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    width: 60% !important;
+}
+
+.provincias-distritos-container .provincia-count {
+    background: #e9ecef !important;
+    color: #495057 !important;
+    padding: 2px 8px !important;
+    border-radius: 10px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    margin-left: 8px !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+/* Sección de botones */
+.provincias-distritos-container .provincia-actions {
+    display: flex !important;
+    gap: 8px !important;
+    min-width: 200px !important;
+    width: 40% !important;
+}
+
+
+/* Botones de acción */
+.provincias-distritos-container .btn-ver-distritos {
+    background: #6c757d !important;
+    color: white !important;
+    border: 1px solid #6c757d !important;
+    padding: 6px 12px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+.provincias-distritos-container .btn-ver-distritos:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+}
+
+.provincias-distritos-container .btn-agregar-distritos {
+    background: #007cba !important;
+    color: white !important;
+    border: 1px solid #007cba !important;
+    padding: 6px 12px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    transition: all 0.2s ease !important;
+}
+
+.provincias-distritos-container .btn-agregar-distritos:hover {
+    background: #005a87 !important;
+    border-color: #005a87 !important;
+}
+
+/* Modal styles */
+.distrito-modal {
+    display: none;
+    position: fixed;
+    z-index: 999999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.distrito-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 0;
+    border-radius: 4px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid #333333;
+}
+
+.modal-header {
+    background: #2c2c2c;
+    color: white!important;
+    padding: 15px 20px;
+    position: relative;
+    border-bottom: 2px solid #333333;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-close {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.modal-body {
+    padding: 25px;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.distrito-search {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s ease;
+}
+
+.distrito-search:focus {
+    outline: none;
+    border-color: #333333;
+    box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
+}
+
+.distritos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.distrito-option {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #fff;
+}
+
+.distrito-option:hover {
+    background: #f0f0f0;
+    border-color: #666666;
+}
+
+.distrito-option.selected {
+    background: #333333;
+    color: white;
+    border-color: #333333;
+}
+
+.distrito-option.readonly {
+    cursor: default;
+    pointer-events: none;
+}
+
+.distrito-option.readonly.selected {
+    background: #4a4a4a;
+    border-color: #4a4a4a;
+}
+
+.distrito-modal.view-mode .distrito-option {
+    cursor: default;
+}
+
+.distrito-modal.view-mode .distrito-option:hover {
+    background: #333333;
+    border-color: #333333;
+}
+
+.distrito-option input[type="checkbox"] {
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+}
+
+.no-distritos-disponibles {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 2px dashed #dee2e6;
+}
+
+.no-distritos-disponibles p {
+    margin: 10px 0;
+}
+
+.no-distritos-disponibles strong {
+    font-size: 16px;
+    color: #495057;
+}
+
+.modal-footer {
+    padding: 20px 25px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn-modal {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+}
+
+.btn-cancel {
+    background: #888888;
+    color: white;
+    border: 1px solid #777777;
+}
+
+.btn-cancel:hover {
+    background: #666666;
+    border-color: #555555;
+}
+
+.btn-save {
+    background: #333333;
+    color: white;
+    border: 1px solid #333333;
+}
+
+.btn-save:hover {
+    background: #1a1a1a;
+}
+
+/* Loading message */
+.loading-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #6c757d;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #000000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .provincias-table {
+        font-size: 13px;
+    }
+    
+    .provincias-table th,
+    .provincias-table td {
+        padding: 10px 12px;
+    }
+    
+    .provincia-actions {
+        flex-direction: column;
+        gap: 6px;
+        min-width: 120px;
+    }
+    
+    .btn-ver-distritos,
+    .btn-agregar-distritos {
+        font-size: 12px;
+        padding: 6px 10px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .distritos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CSS específico para el formulario provincias-distritos-form */
+#provincias-distritos-form {
+    position: relative !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container table {
+    display: table !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container thead {
+    display: table-header-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container tbody {
+    display: table-row-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container tr {
+    display: table-row !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container th,
+#provincias-distritos-form .provincias-distritos-container td {
+    display: table-cell !important;
+}
+
+/* CSS adicional para evitar interferencias */
+.wp-admin .provincias-distritos-container {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.wp-admin .provincias-distritos-container * {
+    position: static !important;
+    float: none !important;
+    clear: none !important;
+}
+
+.wp-admin .provincias-distritos-container table {
+    table-layout: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Reset de estilos que pueden interferir */
+.provincias-distritos-container .wp-list-table,
+.provincias-distritos-container .widefat,
+.provincias-distritos-container .striped {
+    all: unset !important;
+}
+
+.provincias-distritos-container .wp-list-table *,
+.provincias-distritos-container .widefat *,
+.provincias-distritos-container .striped * {
+    all: unset !important;
+}
+
+/* Forzar tabla específicamente en el formulario */
+#provincias-distritos-form .provincias-distritos-container .provincias-table {
+    display: table !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 20px !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table thead {
+    display: table-header-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tbody {
+    display: table-row-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr {
+    display: table-row !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table th {
+    display: table-cell !important;
+    background: #f8f9fa !important;
+    color: #333333 !important;
+    padding: 12px 15px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    font-size: 14px !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table td {
+    display: table-cell !important;
+    padding: 12px 15px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    vertical-align: middle !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:nth-child(even) {
+    background: #fafafa !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:hover {
+    background: #f5f5f5 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* CSS adicional para forzar tabla en el formulario */
+#provincias-distritos-form .provincias-distritos-container {
+    display: block !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table {
+    display: table !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container * {
+    box-sizing: border-box !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table {
+    display: table !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 20px !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table thead {
+    display: table-header-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tbody {
+    display: table-row-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr {
+    display: table-row !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table th {
+    display: table-cell !important;
+    background: #f8f9fa !important;
+    color: #333333 !important;
+    padding: 12px 15px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    font-size: 14px !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table td {
+    display: table-cell !important;
+    padding: 12px 15px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    vertical-align: middle !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:nth-child(even) {
+    background: #fafafa !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:hover {
+    background: #f5f5f5 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Forzar que los botones se muestren correctamente */
+#provincias-distritos-form .provincias-distritos-container .provincia-actions {
+    display: flex !important;
+    gap: 8px !important;
+    min-width: 200px !important;
+    width: 40% !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-ver-distritos,
+#provincias-distritos-form .provincias-distritos-container .btn-agregar-distritos {
+    display: inline-block !important;
+    background: #6c757d !important;
+    color: white !important;
+    border: 1px solid #6c757d !important;
+    padding: 6px 12px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-agregar-distritos {
+    background: #007cba !important;
+    border-color: #007cba !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-agregar-distritos:hover {
+    background: #005a87 !important;
+    border-color: #005a87 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-ver-distritos:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+}
+
+/* CSS adicional para forzar tabla y evitar interferencias */
+#provincias-distritos-form .provincias-distritos-container {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container * {
+    position: static !important;
+    float: none !important;
+    clear: none !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table {
+    display: table !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 20px !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table thead {
+    display: table-header-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tbody {
+    display: table-row-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr {
+    display: table-row !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table th {
+    display: table-cell !important;
+    background: #f8f9fa !important;
+    color: #333333 !important;
+    padding: 12px 15px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    font-size: 14px !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table td {
+    display: table-cell !important;
+    padding: 12px 15px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    vertical-align: middle !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:nth-child(even) {
+    background: #fafafa !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:hover {
+    background: #f5f5f5 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Forzar que los botones se muestren correctamente */
+#provincias-distritos-form .provincias-distritos-container .provincia-actions {
+    display: flex !important;
+    gap: 8px !important;
+    min-width: 200px !important;
+    width: 40% !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-ver-distritos,
+#provincias-distritos-form .provincias-distritos-container .btn-agregar-distritos {
+    display: inline-block !important;
+    background: #6c757d !important;
+    color: white !important;
+    border: 1px solid #6c757d !important;
+    padding: 6px 12px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-agregar-distritos {
+    background: #007cba !important;
+    border-color: #007cba !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-agregar-distritos:hover {
+    background: #005a87 !important;
+    border-color: #005a87 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .btn-ver-distritos:hover {
+    background: #5a6268 !important;
+    border-color: #5a6268 !important;
+}
+
+/* CSS CRÍTICO: Forzar que la tabla se muestre correctamente */
+#provincias-distritos-form .provincias-distritos-container .provincias-table {
+    display: table !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    table-layout: auto !important;
+    background: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    margin-bottom: 20px !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table thead {
+    display: table-header-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tbody {
+    display: table-row-group !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr {
+    display: table-row !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table th {
+    display: table-cell !important;
+    background: #f8f9fa !important;
+    color: #333333 !important;
+    padding: 12px 15px !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    font-size: 14px !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table td {
+    display: table-cell !important;
+    padding: 12px 15px !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    vertical-align: middle !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:nth-child(even) {
+    background: #fafafa !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:hover {
+    background: #f5f5f5 !important;
+}
+
+#provincias-distritos-form .provincias-distritos-container .provincias-table tr:last-child td {
+    border-bottom: none !important;
+}
